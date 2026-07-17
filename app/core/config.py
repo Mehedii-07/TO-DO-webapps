@@ -1,11 +1,14 @@
 
-from pydantic_settings import SettingsConfigDict
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    DATABASE_URL= str
-    model_config =SettingsConfigDict(
+    # Use a colon (:), not an equals sign (=)
+    DATABASE_URL: str
+    
+    model_config = SettingsConfigDict(
         env_file=".env",
         extra="ignore"
     )
-    settings=Settings()
+
+settings = Settings()
