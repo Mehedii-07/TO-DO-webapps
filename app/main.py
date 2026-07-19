@@ -48,7 +48,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-@app.include_router(todo_api.router)
+app.include_router(todo_api.router)
 @app.get("/",tags=["root"])
 async def root():
     return {"message":"welcome to the todo aPI", "version":"0.1.0"}
