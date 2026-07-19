@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import engine, text
 from app.db.database import engine
+from app.routers import todo_api
 
 
 
@@ -47,6 +48,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+@app.include_router(todo_api.router)
 @app.get("/",tags=["root"])
 async def root():
     return {"message":"welcome to the todo aPI", "version":"0.1.0"}
