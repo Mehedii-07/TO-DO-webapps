@@ -12,5 +12,5 @@ asyncSessionLocal=async_sessionmaker(
     expire_on_commit=False
 )
 async def get_db():
-    async with asyncSessionLocal as session:
+    async with asyncSessionLocal() as session:
         yield session

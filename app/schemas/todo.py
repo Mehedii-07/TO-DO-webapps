@@ -1,26 +1,32 @@
 from datetime import datetime
+from typing import Optional
+from pydantic import BaseModel
 
-from pydantic import BaseModel, ConfigDict
-from pydantic.alias_generators import to_camel
 
-
+# Base schema with common fields
 class TodoBase(BaseModel):
     title: str
-    description: str | None = None
+    description: Optional[str] = None
+    is_completed: Optional[bool] = False
 
 
+# Schema used for creating a todo (POST)
+class TodoCreate(TodoBase):
+    pass
+
+
+# Schema used for updating a todo (PUT)
 class TodoUpdate(BaseModel):
-    title: str | None = None
-    description: str | None = None
-    is_completed: bool | None = None
-
-    model_config = ConfigDict(
-        alias_generator=to_camel, populate_by_name=True, from_attributes=True
-    )
+    title: Optional[str] = None
+    description: Optional[str] = None
+    is_completed: Optional[bool] = None
 
 
+# Schema used for returning a todo (GET / POST response)
 class TodoResponse(TodoBase):
     id: int
-    is_completed: bool
-    created_at: datetime
-    updated_at: datetime
+    created_at: Optional[datetime] = None
+    updated_at: Optional[datetime] = None
+
+    class Config:
+        from_attributes = True  # Required for SQLAlchemy ORM compatibility in Pydantic v2
